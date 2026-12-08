@@ -25,6 +25,40 @@ jobs:
               Mathlib.Tactic.FieldSimp
               Mathlib.Tactic.Linarith
               Mathlib.Tactic.Ring
+          - name: phase1-imports
+            module: --imports-only
+            cache_roots: >-
+              Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+              Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
+              Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+              Mathlib.Analysis.Matrix.Normed
+              Mathlib.Analysis.Normed.Module.Connected
+              Mathlib.Analysis.Normed.Module.Multilinear.Curry
+              Mathlib.Analysis.Normed.Operator.Compact.Basic
+          - name: schwartz-tail
+            module: AnalysisFormalization.Analysis.Fourier.SchwartzTail
+            cache_roots: >-
+              Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+              Mathlib.MeasureTheory.Integral.DominatedConvergence
+          - name: schwartz-lp-density
+            module: AnalysisFormalization.Analysis.CubicEnergy.BilinearMultiplier.CMBilinearDualDensity
+            cache_roots: >-
+              Mathlib.Analysis.Calculus.BumpFunction.SmoothApprox
+              Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+              Mathlib.MeasureTheory.Function.ContinuousMapDense
+              Mathlib.Topology.UniformSpace.HeineCantor
+              Mathlib.Tactic.Linarith
+              Mathlib.Tactic.NormNum
+          - name: frame-compactness
+            module: AnalysisFormalization.Geometry.FlatRigidity.FrameCompactness
+            cache_roots: >-
+              Mathlib.Analysis.Calculus.MeanValue
+              Mathlib.Analysis.InnerProductSpace.PiL2
+              Mathlib.Analysis.Matrix.Normed
+              Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+              Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+              Mathlib.MeasureTheory.Measure.OpenPos
+              Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
     steps:
       - uses: actions/checkout@v4
         with:

@@ -1,6 +1,6 @@
 import AnalysisFormalization.Analysis.Fourier.Projection
 import AnalysisFormalization.Analysis.Sobolev.TestJet
-import Mathlib.Analysis.Normed.Operator.Compact
+import Mathlib.Analysis.Normed.Operator.Compact.Basic
 
 set_option autoImplicit false
 set_option maxHeartbeats 1400000

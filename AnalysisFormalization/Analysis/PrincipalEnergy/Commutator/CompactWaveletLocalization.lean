@@ -1,5 +1,5 @@
 import AnalysisFormalization.Analysis.PrincipalEnergy.Commutator.PackingSquare
-import Mathlib.Analysis.Distribution.SchwartzSpace
+import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 

@@ -1,5 +1,5 @@
 import AnalysisFormalization.Geometry.FlatRigidity.WeakCurvature
-import Mathlib.Analysis.Distribution.SchwartzSpace
+import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 
 /-! One genuine compact plateau extends a family of local real smooth
 coefficients to Schwartz inputs without changing their germs nearby. -/

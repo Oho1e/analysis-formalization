@@ -1,5 +1,5 @@
 import AnalysisFormalization.Analysis.PrincipalEnergy.Energy.LeibnizEnergyBound
-import Mathlib.Analysis.Distribution.SchwartzSpace
+import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 import Mathlib.MeasureTheory.Function.L2Space

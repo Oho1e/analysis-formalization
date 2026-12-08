@@ -3,7 +3,7 @@ import Mathlib.Analysis.Matrix.Order
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import AnalysisFormalization.Geometry.IntrinsicCov2
-import Mathlib.Analysis.Matrix
+import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 set_option autoImplicit false

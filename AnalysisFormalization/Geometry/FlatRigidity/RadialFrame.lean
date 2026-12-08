@@ -1,5 +1,5 @@
 import AnalysisFormalization.Geometry.FlatRigidity.Intrinsic
-import Mathlib.Analysis.Matrix
+import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.Normed.Operator.Mul
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.Calculus.ContDiff.Basic

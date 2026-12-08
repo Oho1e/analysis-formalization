@@ -29,9 +29,16 @@ snapshot_memory() {
 
 snapshot_memory > diagnostics/memory-before.log
 trap 'snapshot_memory > diagnostics/memory-after.log' EXIT
+if [[ "$module" == --imports-only ]]; then
+  printf 'import %s\n' "$@" > diagnostics/MathlibImports.lean
+  command=(lake env lean diagnostics/MathlibImports.lean)
+else
+  command=(lake build "+$module")
+fi
+
 if [[ -x /usr/bin/time ]]; then
   /usr/bin/time -v -o diagnostics/build-time.log \
-    lake build "+$module" 2>&1 | tee diagnostics/build.log
+    "${command[@]}" 2>&1 | tee diagnostics/build.log
 else
-  { time lake build "+$module"; } 2>&1 | tee diagnostics/build.log
+  { time "${command[@]}"; } 2>&1 | tee diagnostics/build.log
 fi

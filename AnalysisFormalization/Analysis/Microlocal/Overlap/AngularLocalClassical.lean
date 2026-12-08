@@ -4,7 +4,7 @@ import AnalysisFormalization.Analysis.Microlocal.Overlap.OriginalGlobalAngularCo
 import AnalysisFormalization.Analysis.Microlocal.Overlap.OriginalWeakInput
 import AnalysisFormalization.Analysis.Microlocal.Overlap.LocalCutoffGradient
 import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.Normed.Operator.Compact
+import Mathlib.Analysis.Normed.Operator.Compact.Basic
 
 /-! A given locally represented classical test on the actual two cutoff gradients. -/
 

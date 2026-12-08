@@ -1,6 +1,6 @@
 import AnalysisFormalization.Analysis.Microlocal.Overlap.DyadicSchur
 import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
-import Mathlib.Analysis.Normed.Operator.Compact
+import Mathlib.Analysis.Normed.Operator.Compact.Basic
 
 /-! A continuous kernel on a compact rectangle gives a compact L² operator
 with the same operator norm bound as the convolution envelope estimate. -/

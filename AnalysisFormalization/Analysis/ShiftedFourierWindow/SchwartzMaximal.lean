@@ -1,5 +1,5 @@
 import AnalysisFormalization.Analysis.ShiftedFourierWindow.RadialKernel
-import Mathlib.Analysis.Distribution.FourierSchwartz
+import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 
 set_option autoImplicit false
 noncomputable section

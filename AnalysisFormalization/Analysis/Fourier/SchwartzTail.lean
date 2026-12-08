@@ -1,4 +1,4 @@
-import Mathlib.Analysis.Distribution.FourierSchwartz
+import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 /-! Squared Fourier tails for a fixed Schwartz function, on the whole space.

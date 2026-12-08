@@ -1,6 +1,6 @@
 import AnalysisFormalization.Analysis.PrincipalEnergy.Localization.FixedLatticeGeometry
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import Mathlib.Analysis.Distribution.SchwartzSpace
+import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Topology.Compactness.LocallyFinite
 

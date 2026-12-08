@@ -1,5 +1,5 @@
 import AnalysisFormalization.Analysis.CubicEnergy.SymbolDecomposition
-import Mathlib.Analysis.Distribution.FourierSchwartz
+import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 import Mathlib.MeasureTheory.Integral.Prod
 
 set_option autoImplicit false

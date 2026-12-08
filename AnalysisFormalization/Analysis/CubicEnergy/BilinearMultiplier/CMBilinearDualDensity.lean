@@ -1,5 +1,5 @@
 import Mathlib.Analysis.Calculus.BumpFunction.SmoothApprox
-import Mathlib.Analysis.Distribution.SchwartzSpace
+import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
 import Mathlib.Topology.UniformSpace.HeineCantor
 import Mathlib.Tactic.Linarith

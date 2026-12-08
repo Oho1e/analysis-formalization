@@ -1,7 +1,7 @@
 import AnalysisFormalization.Rosen.Geometry
 import AnalysisFormalization.Geometry.AuxiliaryPhysicalBound
 import AnalysisFormalization.Analysis.PositiveDensity
-import Mathlib.Analysis.Matrix
+import Mathlib.Analysis.Matrix.Normed
 
 /-!
 # General Rosen plane waves

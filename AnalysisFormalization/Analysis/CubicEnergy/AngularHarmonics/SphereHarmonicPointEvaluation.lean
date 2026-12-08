@@ -1,5 +1,5 @@
 import AnalysisFormalization.Analysis.CubicEnergy.AngularHarmonics.SphereHarmonicKernelRotation
-import Mathlib.Analysis.NormedSpace.Connected
+import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
 set_option autoImplicit false

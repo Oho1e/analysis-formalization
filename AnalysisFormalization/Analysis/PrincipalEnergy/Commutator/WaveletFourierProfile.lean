@@ -1,5 +1,5 @@
 import AnalysisFormalization.Analysis.PrincipalEnergy.Commutator.CompactWaveletLocalization
-import Mathlib.Analysis.Distribution.FourierSchwartz
+import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 import Mathlib.Analysis.Calculus.MeanValue
 
 set_option autoImplicit false

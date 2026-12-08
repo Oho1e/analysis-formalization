@@ -5,7 +5,7 @@ import AnalysisFormalization.Geometry.LorentzVolume
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.Matrix
+import Mathlib.Analysis.Matrix.Normed
 
 set_option autoImplicit false
 

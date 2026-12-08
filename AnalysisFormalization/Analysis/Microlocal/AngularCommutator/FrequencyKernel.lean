@@ -1,5 +1,5 @@
 import AnalysisFormalization.Analysis.Microlocal.AngularCommutator.AngularSymbol
-import Mathlib.Analysis.Distribution.FourierSchwartz
+import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.MeanInequalities

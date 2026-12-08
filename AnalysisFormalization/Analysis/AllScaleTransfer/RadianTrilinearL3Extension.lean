@@ -1,6 +1,6 @@
 import AnalysisFormalization.Analysis.AllScaleTransfer.RadianSchwartzTrilinear
 import AnalysisFormalization.Analysis.CubicEnergy.BilinearMultiplier.CMBilinearDualDensity
-import Mathlib.Analysis.NormedSpace.Multilinear.Curry
+import Mathlib.Analysis.Normed.Module.Multilinear.Curry
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 
 set_option autoImplicit false

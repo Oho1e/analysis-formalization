@@ -1,5 +1,5 @@
 import AnalysisFormalization.Analysis.GaugeProjection.LocalizedVacuumSourceBound
-import Mathlib.Analysis.Matrix
+import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Topology.MetricSpace.Thickening
 
