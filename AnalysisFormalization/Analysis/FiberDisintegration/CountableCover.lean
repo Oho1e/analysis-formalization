@@ -69,7 +69,6 @@ theorem patchKernel_disintegrates (v : Measure X) [SFinite v] (ρ : Measure (X �
   · apply Measure.ext_of_iUnion_eq_univ hc
     intro n
     have hp := congrArg (fun m : Measure (X × Y) => m.restrict (Prod.fst ⁻¹' D n)) (hLocal n)
-    dsimp only at hp
     rw [restrict_base_compProd (v.restrict (U n)) (k n) _ (hD n), Measure.restrict_restrict (hD n),
       inter_eq_left.mpr (hsub n), Measure.restrict_restrict (measurable_fst (hD n)),
       inter_eq_left.mpr (preimage_mono (hsub n))] at hp
