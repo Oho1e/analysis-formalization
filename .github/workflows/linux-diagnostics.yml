@@ -49,6 +49,34 @@ jobs:
               Mathlib.Topology.UniformSpace.HeineCantor
               Mathlib.Tactic.Linarith
               Mathlib.Tactic.NormNum
+            downstream_module: AnalysisFormalization.Analysis.AllScaleTransfer.RadianTrilinearL3Extension
+            downstream_cache_roots: >-
+              Mathlib.Algebra.BigOperators.Ring.Finset
+              Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+              Mathlib.Analysis.Calculus.BumpFunction.SmoothApprox
+              Mathlib.Analysis.Calculus.ContDiff.Bounds
+              Mathlib.Analysis.Calculus.FDeriv.Add
+              Mathlib.Analysis.Calculus.FDeriv.Congr
+              Mathlib.Analysis.Calculus.ParametricIntegral
+              Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+              Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+              Mathlib.Analysis.InnerProductSpace.Adjoint
+              Mathlib.Analysis.InnerProductSpace.PiL2
+              Mathlib.Analysis.Normed.Module.Multilinear.Curry
+              Mathlib.Data.Real.Basic
+              Mathlib.LinearAlgebra.BilinearForm.Properties
+              Mathlib.LinearAlgebra.Multilinear.Basic
+              Mathlib.MeasureTheory.Function.ContinuousMapDense
+              Mathlib.MeasureTheory.Function.LpSpace.Complete
+              Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+              Mathlib.MeasureTheory.Integral.Prod
+              Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+              Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+              Mathlib.Tactic.FieldSimp
+              Mathlib.Tactic.Linarith
+              Mathlib.Tactic.NormNum
+              Mathlib.Tactic.Ring
+              Mathlib.Topology.UniformSpace.HeineCantor
           - name: frame-compactness
             module: AnalysisFormalization.Geometry.FlatRigidity.FrameCompactness
             cache_roots: >-
@@ -85,5 +113,23 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: linux-${{ matrix.name }}
+          path: diagnostics/
+          if-no-files-found: ignore
+      - name: Diagnose the direct downstream module
+        id: downstream
+        if: ${{ success() && matrix.downstream_module != '' }}
+        shell: bash
+        env:
+          LEAN_MODULE: ${{ matrix.downstream_module }}
+          MATHLIB_ROOTS: ${{ matrix.downstream_cache_roots }}
+        run: |
+          read -r -a roots <<< "$MATHLIB_ROOTS"
+          mv -T diagnostics diagnostics-primary
+          bash ci/linux-probe.sh "$LEAN_MODULE" "${roots[@]}"
+      - name: Keep downstream diagnostics
+        if: ${{ always() && (steps.downstream.outcome == 'success' || steps.downstream.outcome == 'failure') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-radian-trilinear-l3-extension
           path: diagnostics/
           if-no-files-found: ignore
