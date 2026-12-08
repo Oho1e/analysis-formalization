@@ -51,9 +51,10 @@ private theorem exists_schwartz_dist_lt
       (norm_nonneg _)
   have hbound :
       eLpNorm ((g : V → ℂ) - f) p volume ≤ ENNReal.ofReal δ * eLpNorm (B : V → ℂ) p volume :=
-    eLpNorm_le_mul_eLpNorm_of_ae_le_mul (Filter.Eventually.of_forall pointwise) p
+    eLpNorm_le_mul_eLpNorm_of_ae_le_mul ((g.memLp p volume).sub hf).aestronglyMeasurable
+      (Filter.Eventually.of_forall pointwise) p
   have hfinite : ENNReal.ofReal δ * eLpNorm (B : V → ℂ) p volume ≠ ⊤ :=
-    ENNReal.mul_ne_top ENNReal.ofReal_ne_top (B.memLp p volume).2.ne
+    ENNReal.mul_ne_top ENNReal.ofReal_ne_top (B.eLpNorm_lt_top p volume).ne
   have hnorm := ENNReal.toReal_mono hfinite hbound
   rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hδ.le, ← SchwartzMap.norm_toLp] at hnorm
   refine ⟨g, ?_⟩
