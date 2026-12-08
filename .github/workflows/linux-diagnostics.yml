@@ -1,0 +1,55 @@
+name: Linux module diagnostics
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: countable-cover
+            module: AnalysisFormalization.Analysis.FiberDisintegration.CountableCover
+            cache_roots: Mathlib.Probability.Kernel.Composition.MeasureCompProd
+          - name: ricci-symbol
+            module: AnalysisFormalization.Algebra.RicciSymbol
+            cache_roots: >-
+              Mathlib.Data.Real.Basic
+              Mathlib.Algebra.BigOperators.Ring.Finset
+              Mathlib.Tactic.FieldSimp
+              Mathlib.Tactic.Linarith
+              Mathlib.Tactic.Ring
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          mk_all-check: 'false'
+          use-mathlib-cache: 'false'
+          use-github-cache: 'false'
+      - name: Diagnose the selected module
+        shell: bash
+        env:
+          LEAN_MODULE: ${{ matrix.module }}
+          MATHLIB_ROOTS: ${{ matrix.cache_roots }}
+        run: |
+          read -r -a roots <<< "$MATHLIB_ROOTS"
+          bash ci/linux-probe.sh "$LEAN_MODULE" "${roots[@]}"
+      - name: Keep diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-${{ matrix.name }}
+          path: diagnostics/
+          if-no-files-found: ignore
